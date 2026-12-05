@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "repository": "fictional/harbor-agency (historical fixture)",
+  "commit": "0356c84668662bc50e12d96105027d8a9fdf9f47",
+  "workingTree": "synthetic historical fixture; vulnerable package never installed",
+  "reviewedAt": "2026-12-05T21:37:18.005Z",
+  "findings": [
+    {
+      "package": "lodash",
+      "version": "4.17.20",
+      "advisory": "GHSA-35jh-r3h4-6jhm",
+      "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+      "range": "< 4.17.21",
+      "patched": "4.17.21",
+      "severity": "high",
+      "status": "finding confirmed",
+      "installed": "not installed; lockfile only"
+    }
+  ],
+  "checks": {
+    "dependencies": {
+      "status": "finding confirmed",
+      "note": "Historical fixture checked against archived published advisory. Current executable dependency is fixed."
+    },
+    "secrets": {
+      "status": "checked with no findings",
+      "count": 0,
+      "scope": "Git history and working directory; detections may overlap",
+      "next": "No secrets detected within scanner coverage."
+    }
+  },
+  "reporting": {
+    "mode": "template",
+    "reason": "DeepSeek disabled, unavailable, or returned unverified content"
+  }
+}
