@@ -1,8 +1,8 @@
 # ProSite Cybersecurity — GitHub Security Review
 
-Repository: fictional/harbor-agency (historical fixture) · Commit: 0356c84668662bc50e12d96105027d8a9fdf9f47
+Repository: fictional/harbor-agency (historical fixture) · Commit: 95b418cc1b80a5249e946ee04a83b7e081bd614c
 
-2026-12-05T21:37:18.005Z · Working tree: synthetic historical fixture; vulnerable package never installed
+2026-12-06T00:28:52.453Z · Working tree: synthetic historical fixture; vulnerable package never installed
 
 Reporting: **template** — DeepSeek disabled, unavailable, or returned unverified content
 
@@ -21,4 +21,4 @@ Resolve every “not checked” before closing the review.  Review the prepared 
 
 Limitations: npm lockfile v2/v3 only; owner exports can omit alerts. No penetration test or runtime exploitability assessment. Secret values, snippets, paths and scanner logs are excluded.
 
-Demo remediation: [lodash 4.17.20 → 4.18.1 and verification](fix.md). [Passing test evidence](validation.md). This is fictional fixture evidence; the commit above identifies the tool snapshot that produced this sample.
+Demo remediation: [verified update and readable diff](fix.md). [Passing local test evidence](validation.md). New-account GitHub publication is pending; this sample is generated from the standalone release's synthetic fixture.

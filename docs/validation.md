@@ -37,3 +37,7 @@ Admin record verification confirmed exactly one synthetic test lead, source `cyb
 The new-account publishing helper was tested with mocked GitHub identities: inherited tokens are ignored; a mismatched identity is refused before any write; verified configuration changes only the checkout's local no-reply author; existing remotes remain unchanged. Signup and real new-account authentication are still pending; preferred handle availability is not assumed.
 
 Current report statuses are schemaVersion 2: completed with findings, completed with no findings, not checked. Tests also verify installed-version mismatch rejection and separate private directories for repeat client reviews. The tool never creates pull requests, so repeat reviews cannot duplicate PRs.
+
+Refresh validation: all 11 unit tests passed on 2026-12-06. Real Gitleaks redaction and local compatible model integration tests passed. The refreshed demo returned the expected exit 1, with completed-with-findings dependency evidence and completed-with-no-findings secret scan.
+
+Base44 refresh: build and lint passed; a checkpoint was created before editing. Anonymous mobile/desktop regression checks passed both CTAs, direct route, mobile menu, Services link, original web-design form, simulated submission failure, and a real synthetic inquiry (`prosite-new-account-test@example.invalid`). Source is cybersecurity. The division page and refreshed Markdown sample are live; new-owner GitHub links remain pending signup.

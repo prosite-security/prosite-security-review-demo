@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "repository": "fictional/harbor-agency (historical fixture)",
-  "commit": "0356c84668662bc50e12d96105027d8a9fdf9f47",
+  "commit": "95b418cc1b80a5249e946ee04a83b7e081bd614c",
   "workingTree": "synthetic historical fixture; vulnerable package never installed",
-  "reviewedAt": "2026-12-05T21:37:18.005Z",
+  "reviewedAt": "2026-12-06T00:28:52.453Z",
   "findings": [
     {
       "package": "lodash",
