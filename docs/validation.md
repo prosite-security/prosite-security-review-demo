@@ -1,6 +1,6 @@
 # Release validation
 
-Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The live GitHub Actions results are available in [Passing release tests](https://github.com/treesbeats/prosite-security-review-demo/actions/workflows/test.yml); the checks below describe the local release verification.
+Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The checks below describe local release verification. GitHub Actions is currently blocked before execution by an account billing lock; no hosted passing run is claimed.
 
 `npm test`: 7 passed, 0 failed:
 - Fixed lodash preserves escaped agency headlines.
@@ -30,3 +30,11 @@ Live at https://prositecreations.com/cybersecurity. Base44 build and lint passed
 The homepage content remains web-design focused. Shared navigation adds Cybersecurity. The existing StartForm and submitLead flow are reused; security mode changes question/button/confirmation and source to cybersecurity.
 
 Admin record verification confirmed exactly one synthetic test lead, source `cybersecurity`, status `new`. The public form did not request repository access or secrets. No live customer inquiry was modified.
+
+## Published repository verification — 2026-12-06
+
+Fresh clone from public GitHub at commit `ca4827eed8e637351bca604203ef902b2f6e3063`: `npm ci --ignore-scripts` succeeded, `npm test` passed all 7 tests (0 failures), and the real Gitleaks demo completed. Demo exit 1 is expected: the historical dependency finding was confirmed, while the secrets check completed with no findings. Subsequent publication changes only clarify documentation.
+
+Anonymous HTTP checks returned 200 for the repository, sample report, fix, and workflow pages.
+
+[GitHub run 47585884345](https://github.com/treesbeats/prosite-security-review-demo/actions/runs/47585884345) did not execute any test steps. GitHub reported: “The job was not started because your account is locked due to a billing issue.” The account owner must resolve the billing lock, then rerun the latest workflow from Actions. No code change can remove that account restriction.
