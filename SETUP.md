@@ -3,8 +3,8 @@
 Install Node.js 22+ (24+ on proxy-only networks), Git, GitHub CLI and Gitleaks 8.30.1+.
 
 ```sh
-git clone prosite-cybersecurity-release.bundle prosite-cybersecurity-release
-cd prosite-cybersecurity-release
+git clone https://github.com/prosite-security/prosite-security-review-demo.git
+cd prosite-security-review-demo
 npm ci --ignore-scripts
 npm test
 npm run demo

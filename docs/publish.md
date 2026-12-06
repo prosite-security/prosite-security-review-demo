@@ -1,7 +1,9 @@
 # Organization release publication
 
-Destination: prosite-security/prosite-security-review-demo. Signed-in user: treesbeats. These identities are deliberately distinct. See [organization publishing](organization-publishing.md) for guarded commands that preserve the existing login, global configuration and remotes.
+Public repository: https://github.com/prosite-security/prosite-security-review-demo
 
-Publication status: treesbeats membership and repository-creation capability are verified, and the ChatGPT Codex Connector is now installed for the prosite-security organization. GitHub nevertheless refuses repository creation through this integration (GraphQL and REST both return Resource not accessible by integration). Create an empty public prosite-security/prosite-security-review-demo manually, without README, .gitignore or license initialization; then run the guarded helper to verify and upload. No additional invitation or connector installation is needed.
+Destination owner: **prosite-security (Organization)**. Signed-in publishing user: **treesbeats**. These identities are deliberately distinct. The guarded helper verifies the exact owner, organization type, authenticated user, repository creation capability, public visibility and push permission before publication. It rejects every other destination. See [organization publishing](organization-publishing.md).
 
-The existing prospect page remains live at https://prositecreations.com/cybersecurity. Its sample is readable without a GitHub login. The verified organization demo link will be added after publication.
+Only public tool source, synthetic demonstration fixtures, sample evidence, documentation and tests are included. Client results remain private and outside this repository. The existing login, global Git configuration and previous repository remotes are preserved.
+
+The prospect page is live at https://prositecreations.com/cybersecurity. Its sample is readable without a GitHub login. See [validation](validation.md) for observed checks and hosted workflow status.

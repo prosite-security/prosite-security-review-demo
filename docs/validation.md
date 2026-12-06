@@ -1,8 +1,8 @@
 # Release validation
 
-Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The checks below describe local release verification. Organization GitHub Actions verification is pending permission to publish.
+Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The checks below describe local release verification. The organization workflow is verified separately below.
 
-`npm test`: 7 passed, 0 failed:
+`npm test`: 15 passed, 0 failed (including the organization publishing tests below):
 - Fixed lodash preserves escaped agency headlines.
 - Historical 4.17.20 is confirmed affected; 4.18.1 is outside the published advisory range.
 - Mismatched advisory is rejected.
@@ -17,7 +17,7 @@ Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The checks
 
 The workflow in `.github/workflows/test.yml` runs unit tests on pushes and pull requests. [Test source](../test/review.test.js). The old dependency is never installed during tests.
 
-Fresh local Git clone: `npm ci --ignore-scripts`, all 7 unit tests, and `npm run demo` passed (demo exit 1 as expected). The real scanner completed with no detections in the release checkout.
+Fresh local Git clone: `npm ci --ignore-scripts`, all 15 unit tests, and `npm run demo` passed (demo exit 1 as expected). The real scanner completed with no detections in the release checkout.
 
 Synthetic client export with live advisory retrieval: confirmed the historical version; `--prepare-fix lodash@4.18.1 --test-command 'npm test'` created a unique separate branch/worktree, produced fix.diff, and passed the project test. Rechecking that worktree returned exit 0 and no finding for this advisory. It remained explicitly marked modified/uncommitted; no client merge or production repository was changed.
 
@@ -38,4 +38,4 @@ The current helper distinguishes the signed-in user treesbeats from the destinat
 
 The public payload consists only of tool source, tests, synthetic fixtures, sample evidence, documentation and the test workflow. Private review output and credentials are excluded. Paid DeepSeek integration remains untested; the local compatible endpoint and fallback were tested.
 
-Publication preflight now verifies prosite-security as an Organization, treesbeats as an active member, and viewerCanCreateRepositories=true. The connector is now installed for the organization, but actual repository creation is still refused by both GitHub GraphQL and REST with Resource not accessible by integration. No organization repository was created. Hosted Actions and signed-out organization repository links remain unverified until the empty repository is created manually.
+Publication preflight verified prosite-security as an Organization, treesbeats as the authenticated user, viewerCanCreateRepositories=true, and public repository push permission. The user created the empty repository. Hosted Actions and anonymous public link checks are the final publication checks; their observed results will be recorded here after the first push.

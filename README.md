@@ -8,16 +8,16 @@ A division of ProSite Creations. A **$249 GitHub Security Review** helps agency 
 
 Requires Node.js 22+, npm, Git, GitHub CLI (`gh`) and Gitleaks 8.30.1 or later. macOS: `brew install node git gh gitleaks`. On Linux or Windows install the matching official Gitleaks release from https://github.com/gitleaks/gitleaks/releases and verify its published SHA256 checksum; put the binary on PATH. Windows users can run the tool in WSL. The optional fix workflow uses `sh`.
 
-Install this release from the supplied Git bundle while organization publication is pending:
+Clone the public release:
 
 ```sh
-git clone prosite-cybersecurity-release.bundle prosite-cybersecurity-release
-cd prosite-cybersecurity-release
+git clone https://github.com/prosite-security/prosite-security-review-demo.git
+cd prosite-security-review-demo
 npm ci --ignore-scripts
 npm test
 ```
 
-No Codex, hosted worker, or OpenClaw process is needed. Once organization publication is verified, the public clone URL will be recorded in docs/publish.md. [Organization publishing](docs/organization-publishing.md) preserves existing logins, global Git settings and remotes.
+No Codex, hosted worker, or OpenClaw process is needed. [Organization publishing](docs/organization-publishing.md) preserves existing logins, global Git settings and remotes.
 
 **Command 1 — agency demo (no paid key):**
 
