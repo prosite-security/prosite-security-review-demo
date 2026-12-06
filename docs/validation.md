@@ -38,4 +38,8 @@ The current helper distinguishes the signed-in user treesbeats from the destinat
 
 The public payload consists only of tool source, tests, synthetic fixtures, sample evidence, documentation and the test workflow. Private review output and credentials are excluded. Paid DeepSeek integration remains untested; the local compatible endpoint and fallback were tested.
 
-Publication preflight verified prosite-security as an Organization, treesbeats as the authenticated user, viewerCanCreateRepositories=true, and public repository push permission. The user created the empty repository. Hosted Actions and anonymous public link checks are the final publication checks; their observed results will be recorded here after the first push.
+Publication preflight verified prosite-security as an Organization, treesbeats as the authenticated user, viewerCanCreateRepositories=true, and public repository push permission. The user created the empty repository. The first organization [GitHub Actions run](https://github.com/prosite-security/prosite-security-review-demo/actions/runs/47602898950) **passed** on commit `55f609c06fdb3986a9086682d323394eda7d3997`: clean dependency install and all 15 unit tests. No hosted release failure required a fix.
+
+An anonymous fresh clone from the public organization repository passed installation and all 15 tests. The demo returned expected exit 1: historical dependency finding confirmed, real Gitleaks scan completed with no findings, template report generated without a paid API key.
+
+Anonymous requests (no login cookies or Authorization header) returned HTTP 200 for the repository, sample report, fix evidence, readable diff, and first passing Actions run. The README links directly to that passing hosted run. Official paid DeepSeek remains untested.

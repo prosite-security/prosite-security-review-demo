@@ -1,6 +1,6 @@
 # ProSite Cybersecurity
 
-**[Read the sample report](docs/sample-report.md) · [See the fix](docs/fix.md) · [View the passing test](docs/validation.md)**
+**[Read the sample report](docs/sample-report.md) · [See the fix](docs/fix.md) · [View the passing test](https://github.com/prosite-security/prosite-security-review-demo/actions/runs/47602898950)**
 
 A division of ProSite Creations. A **$249 GitHub Security Review** helps agency owners maintaining client websites decide which alerts deserve attention. One JS/TS repository, one prioritized report, one applicable routine dependency fix for developer approval, and one recheck after merge. No automatic merge.
 
