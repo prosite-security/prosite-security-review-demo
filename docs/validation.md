@@ -1,6 +1,6 @@
 # Release validation
 
-Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. No GitHub Actions run is claimed: repository creation was denied by the GitHub integration; this release is supplied as a download.
+Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The live GitHub Actions results are available in [Passing release tests](https://github.com/treesbeats/prosite-security-review-demo/actions/workflows/test.yml); the checks below describe the local release verification.
 
 `npm test`: 7 passed, 0 failed:
 - Fixed lodash preserves escaped agency headlines.
@@ -15,7 +15,7 @@ Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. No GitHub 
 
 `npm audit --omit=dev`: 0 vulnerabilities reported for installed dependencies at verification time. This is time-specific, not a permanent assurance.
 
-The workflow in `.github/workflows/test.yml` will run unit tests on pushes/PRs after upload. [Test source](../test/review.test.js). The old dependency is never installed during tests.
+The workflow in `.github/workflows/test.yml` runs unit tests on pushes and pull requests. [Test source](../test/review.test.js). The old dependency is never installed during tests.
 
 Fresh local Git clone: `npm ci --ignore-scripts`, all 7 unit tests, and `npm run demo` passed (demo exit 1 as expected). The real scanner completed with no detections in the release checkout.
 

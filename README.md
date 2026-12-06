@@ -1,6 +1,6 @@
 # ProSite Cybersecurity
 
-**[Read the sample report](docs/sample-report.md) · [See the fix](docs/fix.md) · [View the passing test](docs/validation.md)**
+**[Read the sample report](docs/sample-report.md) · [See the fix](docs/fix.md) · [View the passing test](https://github.com/treesbeats/prosite-security-review-demo/actions/workflows/test.yml)**
 
 A division of ProSite Creations. A **$249 GitHub Security Review** helps agency owners maintaining client websites decide which alerts deserve attention. One JS/TS repository, one prioritized report, one applicable routine dependency fix for developer approval, and one recheck after merge. No automatic merge.
 
@@ -8,7 +8,16 @@ A division of ProSite Creations. A **$249 GitHub Security Review** helps agency 
 
 Requires Node.js 22+, npm, Git, GitHub CLI (`gh`) and Gitleaks 8.30.1 or later. macOS: `brew install node git gh gitleaks`. On Linux or Windows install the matching official Gitleaks release from https://github.com/gitleaks/gitleaks/releases and verify its published SHA256 checksum; put the binary on PATH. Windows users can run the tool in WSL. The optional fix workflow uses `sh`.
 
-Unzip this release, open a terminal in its folder, then:
+Clone the public repository, then install and test:
+
+```sh
+git clone https://github.com/treesbeats/prosite-security-review-demo.git
+cd prosite-security-review-demo
+npm ci --ignore-scripts
+npm test
+```
+
+Alternatively, unzip a downloaded source release, open a terminal in its folder, then:
 
 ```sh
 npm ci --ignore-scripts

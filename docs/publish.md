@@ -1,20 +1,11 @@
-# Publish the prepared demo to GitHub
+# Release links and publication
 
-GitHub's connected integration rejected repository creation (`Resource not accessible by integration (createRepository)`). The owner chose a downloadable release instead. No GitHub demo URL or Actions run has been verified.
+- [Public repository](https://github.com/treesbeats/prosite-security-review-demo)
+- [Sample report](https://github.com/treesbeats/prosite-security-review-demo/blob/main/docs/sample-report.md)
+- [Verified fix](https://github.com/treesbeats/prosite-security-review-demo/blob/main/docs/fix.md)
+- [GitHub test runs](https://github.com/treesbeats/prosite-security-review-demo/actions/workflows/test.yml)
+- [Live cybersecurity page](https://prositecreations.com/cybersecurity)
 
-To finish: create **treesbeats/prosite-security-review-demo** as an empty **public** repository, without a README. Unzip the release, follow README setup, then:
+For future releases, run `npm ci --ignore-scripts`, `npm test`, and the demo with Gitleaks installed. The demo exits 1 for its intentional historical finding. Review the diff, push the approved release, and wait for GitHub Actions to pass. Open the README links signed out before sharing. Keep client results and credentials outside this public repository.
 
-```sh
-git remote add origin https://github.com/treesbeats/prosite-security-review-demo.git
-git push -u origin main
-```
-
-Use your workstation `gh auth login` / Git credential manager with write access. For a downloadable Git bundle, `git clone prosite-security-review-demo.bundle prosite-security-review-demo` preserves the history and sample commit reference; then run npm ci.
-
-The README's three top links are relative and resolve to included files. After upload, open these signed out and verify the Actions result before sharing:
-- https://github.com/treesbeats/prosite-security-review-demo
-- https://github.com/treesbeats/prosite-security-review-demo/blob/main/docs/sample-report.md
-- https://github.com/treesbeats/prosite-security-review-demo/blob/main/docs/fix.md
-- https://github.com/treesbeats/prosite-security-review-demo/actions
-
-These are intended URLs, not currently published links. Keep all client output outside this public repository.
+The downloadable Git bundle preserves the release history and sample commit reference. Clone it with `git clone prosite-security-review-demo.bundle prosite-security-review-demo`, then run `npm ci --ignore-scripts`.
