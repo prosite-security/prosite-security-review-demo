@@ -40,7 +40,9 @@ case "$action" in
       verify_repo
     else
       verify_destination
-      gh repo create "$repo" --public --description 'ProSite Cybersecurity agency security review demo'
+      if ! gh repo create "$repo" --public --description 'ProSite Cybersecurity agency security review demo'; then
+        fail 'GitHub refused repository creation through this connection. Create the empty public prosite-security/prosite-security-review-demo in GitHub, then rerun this helper. No other destination will be used.'
+      fi
       verify_repo
     fi
     ;;

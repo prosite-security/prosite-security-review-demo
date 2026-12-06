@@ -16,3 +16,5 @@ No login, account switch, credential storage change or global Git configuration 
 If GitHub reports viewerCanCreateRepositories=false, stop and ask an organization owner to grant public-repository creation permission and authorize the connected GitHub app for the organization. Do not attempt creation or substitute another owner. Credentials must never be placed in remote URLs, logs, commits or chat.
 
 Client-review read credentials remain separate from demo-publishing permission. Owner exports need no GitHub login. DeepSeek credentials stay in the workstation environment or secret store; the paid hosted API remains untested until explicitly verified.
+
+If creation still returns Resource not accessible by integration after organization authorization is verified, the integration does not support that creation operation. An organization member with permission can create the empty public repository in GitHub, leaving initialization off. Rerunning `create` then verifies the existing owner/type/visibility/push permission without duplicating it; `push` uploads the prepared release.
