@@ -1,6 +1,6 @@
 # Release validation
 
-Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The checks below describe local release verification. New-account GitHub Actions verification is pending account signup and publication.
+Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The checks below describe local release verification. Organization GitHub Actions verification is pending permission to publish.
 
 `npm test`: 7 passed, 0 failed:
 - Fixed lodash preserves escaped agency headlines.
@@ -32,12 +32,10 @@ The homepage content remains web-design focused. Shared navigation adds Cybersec
 Admin record verification confirmed exactly one synthetic test lead, source `cybersecurity`, status `new`. The public form did not request repository access or secrets. No live customer inquiry was modified.
 
 
-## Separate-account release refresh — 2026-12-06
+## Organization publication preparation
 
-The new-account publishing helper was tested with mocked GitHub identities: inherited tokens are ignored; a mismatched identity is refused before any write; verified configuration changes only the checkout's local no-reply author; existing remotes remain unchanged. Signup and real new-account authentication are still pending; preferred handle availability is not assumed.
+The current helper distinguishes the signed-in user treesbeats from the destination organization prosite-security. All 15 unit tests pass, including successful mocked organization creation and rejection of another destination, a user-type owner, missing creation permission, and a different authenticated user. Local-author configuration preserves the existing remote and global Git configuration.
 
-Current report statuses are schemaVersion 2: completed with findings, completed with no findings, not checked. Tests also verify installed-version mismatch rejection and separate private directories for repeat client reviews. The tool never creates pull requests, so repeat reviews cannot duplicate PRs.
+The public payload consists only of tool source, tests, synthetic fixtures, sample evidence, documentation and the test workflow. Private review output and credentials are excluded. Paid DeepSeek integration remains untested; the local compatible endpoint and fallback were tested.
 
-Refresh validation: all 11 unit tests passed on 2026-12-06. Real Gitleaks redaction and local compatible model integration tests passed. The refreshed demo returned the expected exit 1, with completed-with-findings dependency evidence and completed-with-no-findings secret scan.
-
-Base44 refresh: build and lint passed; a checkpoint was created before editing. Anonymous mobile/desktop regression checks passed both CTAs, direct route, mobile menu, Services link, original web-design form, simulated submission failure, and a real synthetic inquiry (`prosite-new-account-test@example.invalid`). Source is cybersecurity. The division page and refreshed Markdown sample are live; new-owner GitHub links remain pending signup.
+Publication preflight currently reports Organization type for prosite-security but viewerCanCreateRepositories=false for the authenticated connection. No repository creation or push is attempted while that check fails. Hosted Actions and signed-out organization repository links remain unverified until publication.

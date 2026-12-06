@@ -21,4 +21,4 @@ Resolve every “not checked” before closing the review.  Review the prepared 
 
 Limitations: npm lockfile v2/v3 only; owner exports can omit alerts. No penetration test or runtime exploitability assessment. Secret values, snippets, paths and scanner logs are excluded.
 
-Demo remediation: [verified update and readable diff](fix.md). [Passing local test evidence](validation.md). New-account GitHub publication is pending; this sample is generated from the standalone release's synthetic fixture.
+Demo remediation: [verified update and readable diff](fix.md). [Passing local test evidence](validation.md). This sample is generated from the standalone release's synthetic fixture.

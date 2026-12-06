@@ -16,4 +16,4 @@ The demo prints a private output directory and exits 1 for its intentional histo
 npm run review -- --repo /absolute/client-checkout --github OWNER/REPO --authorized --alerts /private/owner-export.json
 ```
 
-Omit --alerts to collect through GitHub CLI with a selected client-authorized read credential. Do not change your default login just to publish this demo: see docs/new-account.md. DeepSeek is optional; README documents environment variables and explicit field approval. No Codex or OpenClaw runtime is required.
+Omit --alerts to collect through GitHub CLI with a selected client-authorized read credential. Do not change your default login just to publish this demo: see docs/organization-publishing.md. DeepSeek is optional; README documents environment variables and explicit field approval. No Codex or OpenClaw runtime is required.

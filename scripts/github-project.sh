@@ -1,62 +1,54 @@
 #!/usr/bin/env bash
-# Project-scoped GitHub authentication; never uses inherited account tokens.
+# Use the existing GitHub identity; allow publishing only to this organization.
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
-project_root=$(pwd -P)
-project_git_dir=$(git rev-parse --absolute-git-dir)
-export GH_CONFIG_DIR="$project_git_dir/prosite-gh"
 export GH_HOST=github.com
-unset GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN GITHUB_ENTERPRISE_TOKEN
-mkdir -p "$GH_CONFIG_DIR"
-chmod 700 "$GH_CONFIG_DIR"
+# Do not log in, switch accounts, alter GH_CONFIG_DIR or modify global Git settings.
 action=${1:-verify}
-expected=${2:-}
-if [[ ! "$expected" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}$ ]] || [[ "$(printf %s "$expected" | tr '[:upper:]' '[:lower:]')" == treesbeats ]]; then
-  echo 'Supply the actual newly registered GitHub username; the previous account is not permitted.' >&2
-  exit 3
-fi
-if [[ "$action" == login ]]; then
-  # User completes device/browser authentication directly with GitHub.
-  gh auth login --hostname github.com --git-protocol https --web
-fi
-actual=$(gh api user --jq .login)
-if [[ "$(printf %s "$actual" | tr '[:upper:]' '[:lower:]')" != "$(printf %s "$expected" | tr '[:upper:]' '[:lower:]')" ]]; then
-  echo 'Authenticated username does not match intended new owner. No repository was created or pushed.' >&2
-  exit 3
-fi
-printf 'Verified GitHub account: %s\n' "$actual"
-repo="$actual/prosite-security-review-demo"
+destination=${2:-}
+expected_user=${3:-}
+fail() { printf '%s\n' "$1" >&2; exit 3; }
+[[ "$destination" == prosite-security ]] || fail 'Destination must be exactly prosite-security; no other owner is permitted.'
+[[ "$expected_user" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}$ ]] || fail 'Supply the expected signed-in username separately from the organization.'
+case "$action" in verify|configure|create|push) ;; *) fail 'Usage: bash scripts/github-project.sh verify|configure|create|push prosite-security SIGNED_IN_USER';; esac
+repo='prosite-security/prosite-security-review-demo'
 remote_url="https://github.com/$repo.git"
+verify_destination() {
+  actual=$(gh api user --jq .login)
+  [[ "$actual" == "$expected_user" ]] || fail 'Signed-in user mismatch. No remote write performed.'
+  org=$(gh api orgs/prosite-security --jq '[.login,.type] | @tsv')
+  [[ "$org" == $'prosite-security\tOrganization' ]] || fail 'Destination is not the exact verified organization.'
+  capability=$(gh api graphql -f 'query={ viewer { login } organization(login:"prosite-security") { login viewerCanCreateRepositories } }' --jq '.data | [.viewer.login,.organization.login,(.organization.viewerCanCreateRepositories|tostring)] | @tsv')
+  [[ "$capability" == "$actual"$'\tprosite-security\ttrue' ]] || fail 'Current connection cannot verify permission to create repositories in prosite-security. No remote write performed.'
+  printf 'Verified signed-in user: %s; organization: prosite-security; repository creation: allowed\n' "$actual"
+}
+verify_repo() {
+  details=$(gh api "repos/$repo" --jq '[.full_name,.owner.login,.owner.type,.visibility,(.permissions.push|tostring)] | @tsv')
+  [[ "$details" == $'prosite-security/prosite-security-review-demo\tprosite-security\tOrganization\tpublic\ttrue' ]] || fail 'Repository owner, organization type, visibility or push permission mismatch.'
+}
+verify_destination
 case "$action" in
-  login|verify) ;;
+  verify) ;;
   configure)
     account_id=$(gh api user --jq .id)
     git config --local user.name 'ProSite Cybersecurity'
     git config --local user.email "$account_id+$actual@users.noreply.github.com"
     ;;
   create)
-    # Recheck identity immediately before the write. No fallback to another account.
-    [[ "$(gh api user --jq .login)" == "$actual" ]]
-    if ! gh repo view "$repo" --json nameWithOwner >/dev/null 2>&1; then
+    if gh repo view "$repo" --json nameWithOwner >/dev/null 2>&1; then
+      verify_repo
+    else
+      verify_destination
       gh repo create "$repo" --public --description 'ProSite Cybersecurity agency security review demo'
+      verify_repo
     fi
-    owner=$(gh api "repos/$repo" --jq .owner.login)
-    visibility=$(gh api "repos/$repo" --jq .visibility)
-    [[ "$owner" == "$actual" && "$visibility" == public ]] || { echo 'Owner or visibility mismatch.' >&2; exit 3; }
     ;;
   push)
-    [[ "$(gh api user --jq .login)" == "$actual" ]]
-    [[ "$(gh api "repos/$repo" --jq .owner.login)" == "$actual" ]]
-    [[ "$(gh api "repos/$repo" --jq .visibility)" == public ]]
-    [[ "$(git config --local user.email)" == "$(gh api user --jq .id)+$actual@users.noreply.github.com" ]] || { echo 'Run configure for this verified account first.' >&2; exit 3; }
-    if git remote get-url prosite-new-account >/dev/null 2>&1; then
-      [[ "$(git remote get-url prosite-new-account)" == "$remote_url" ]] || { echo 'Existing project remote mismatch; left unchanged.' >&2; exit 3; }
-    else
-      git remote add prosite-new-account "$remote_url"
-    fi
-    # Override credential helpers for this command only. Never run gh auth setup-git.
-    git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push prosite-new-account main
+    verify_repo
+    verify_destination
+    # Credential helper applies only to this command; remote URLs contain no secrets.
+    # A direct verified URL leaves every pre-existing repository remote unchanged.
+    git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push "$remote_url" main:refs/heads/main
     ;;
-  *) echo 'Usage: bash scripts/github-project.sh login|verify|configure|create|push NEW_USERNAME' >&2; exit 3 ;;
 esac

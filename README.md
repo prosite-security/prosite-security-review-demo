@@ -8,7 +8,7 @@ A division of ProSite Creations. A **$249 GitHub Security Review** helps agency 
 
 Requires Node.js 22+, npm, Git, GitHub CLI (`gh`) and Gitleaks 8.30.1 or later. macOS: `brew install node git gh gitleaks`. On Linux or Windows install the matching official Gitleaks release from https://github.com/gitleaks/gitleaks/releases and verify its published SHA256 checksum; put the binary on PATH. Windows users can run the tool in WSL. The optional fix workflow uses `sh`.
 
-Install this release from the supplied Git bundle while new-account publication is pending:
+Install this release from the supplied Git bundle while organization publication is pending:
 
 ```sh
 git clone prosite-cybersecurity-release.bundle prosite-cybersecurity-release
@@ -17,7 +17,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-No Codex, hosted worker, or OpenClaw process is needed. Once the new owner is verified, the public clone URL will be recorded in docs/publish.md. [Project-scoped account setup](docs/new-account.md) preserves existing logins, global Git settings and remotes.
+No Codex, hosted worker, or OpenClaw process is needed. Once organization publication is verified, the public clone URL will be recorded in docs/publish.md. [Organization publishing](docs/organization-publishing.md) preserves existing logins, global Git settings and remotes.
 
 **Command 1 — agency demo (no paid key):**
 
@@ -33,7 +33,7 @@ Expected exit status: **1**, because the historical fixture intentionally confir
 npm run review -- --repo /absolute/path/to/client-checkout --github OWNER/REPO --authorized
 ```
 
-For client collection use an explicitly selected read-only credential or owner export. For the separate demo-publishing identity use `bash scripts/github-project.sh login ACTUAL_NEW_USERNAME`; the GitHub CLI uses the OS credential store where available. Grant read access to that repository and Dependabot alerts. Never paste tokens into reports or commit them. For an owner-provided export, add `--alerts /private/path/alerts.json`. Export format: the JSON array returned by `gh api --paginate --slurp 'repos/OWNER/REPO/dependabot/alerts?state=open&per_page=100' | jq 'flatten'`. Ask the owner to confirm repository, date, and completeness; exports do not independently prove completeness. Network access to public GitHub advisories is required for client verification. On a proxy-only network, use Node 24+ and set `NODE_USE_ENV_PROXY=1` with your normal HTTPS_PROXY configuration.
+For client collection use an explicitly selected read-only credential or owner export. For organization publishing use the existing authenticated account and `bash scripts/github-project.sh verify prosite-security treesbeats`; the GitHub CLI uses the OS credential store where available. Grant read access to that repository and Dependabot alerts. Never paste tokens into reports or commit them. For an owner-provided export, add `--alerts /private/path/alerts.json`. Export format: the JSON array returned by `gh api --paginate --slurp 'repos/OWNER/REPO/dependabot/alerts?state=open&per_page=100' | jq 'flatten'`. Ask the owner to confirm repository, date, and completeness; exports do not independently prove completeness. Network access to public GitHub advisories is required for client verification. On a proxy-only network, use Node 24+ and set `NODE_USE_ENV_PROXY=1` with your normal HTTPS_PROXY configuration.
 
 Read-only collection does not install dependencies, run project scripts, edit client files or write to GitHub. Checks support npm package-lock v2/v3 (including nested lockfiles referenced by alerts); unsupported formats and verification failures are marked **not checked**. Installed packages are compared if present; absent node_modules is explicitly reported as lockfile-only evidence. A clean alert list means no open alert findings, not a full dependency audit. Gitleaks scans both history and working files; counts can overlap.
 
