@@ -27,11 +27,16 @@ export function secrets(repo,bin='gitleaks'){
  return {status:scans.some(Boolean)?states.found:states.clean,count:scans.reduce((a,b)=>a+b,0),scope:'Git history and working directory; detections may overlap',next:scans.some(Boolean)?'Investigate locally with redaction; revoke and rotate confirmed credentials. Secret values, paths and snippets are omitted.':'No secrets detected within scanner coverage.'};
  }catch{return {status:states.unknown,next:'Install Gitleaks 8.30.1+ and rerun. Scan failure is not a clean result.'};}finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }
+// gh 2.46+ supports --paginate and --jq; avoid newer --slurp dependency.
+export function readGitHubAlerts(slug,repo,run=command){
+ const output=run('gh',['api','--paginate',`repos/${slug}/dependabot/alerts?state=open&per_page=100`,'--jq','.[] | tojson'],repo);
+ return output.trim()?output.trim().split(/\r?\n/).map(line=>JSON.parse(line)):[];
+}
 export async function collect({repo,slug,alertsFile,fetchAdvisory=advisory,scanner='gitleaks'}){
  const commit=command('git',['rev-parse','HEAD'],repo);const dirty=Boolean(command('git',['status','--porcelain'],repo));
  const result={schemaVersion:2,repository:slug,commit,workingTree:dirty?'modified; lockfile may differ from commit':'clean',reviewedAt:new Date().toISOString(),checks:{},findings:[]};
  try{
- let alerts=alertsFile?JSON.parse(fs.readFileSync(alertsFile)):JSON.parse(command('gh',['api','--paginate','--slurp',`repos/${slug}/dependabot/alerts?state=open&per_page=100`],repo)).flat();
+ let alerts=alertsFile?JSON.parse(fs.readFileSync(alertsFile)):readGitHubAlerts(slug,repo);
  if(!Array.isArray(alerts))throw Error();
  let incomplete=false;
  for(const alert of alerts.filter(x=>!x.state||x.state==='open')){
