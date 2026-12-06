@@ -38,4 +38,4 @@ The current helper distinguishes the signed-in user treesbeats from the destinat
 
 The public payload consists only of tool source, tests, synthetic fixtures, sample evidence, documentation and the test workflow. Private review output and credentials are excluded. Paid DeepSeek integration remains untested; the local compatible endpoint and fallback were tested.
 
-Publication preflight currently reports Organization type for prosite-security but viewerCanCreateRepositories=false for the authenticated connection. No repository creation or push is attempted while that check fails. Hosted Actions and signed-out organization repository links remain unverified until publication.
+Publication preflight now verifies prosite-security as an Organization, treesbeats as an active member, and viewerCanCreateRepositories=true. Actual creation was refused by both GitHub GraphQL and REST; the connector is still installed only on the personal account. No organization repository was created. Hosted Actions and signed-out organization repository links remain unverified until organization connector authorization is available.
