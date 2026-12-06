@@ -1,12 +1,12 @@
 # Release validation
 
-Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The checks below describe local release verification. GitHub Actions is currently blocked before execution by an account billing lock; no hosted passing run is claimed.
+Executed locally on 2026-12-05 with Node.js, Git and Gitleaks 8.30.1. The checks below describe local release verification. New-account GitHub Actions verification is pending account signup and publication.
 
 `npm test`: 7 passed, 0 failed:
 - Fixed lodash preserves escaped agency headlines.
 - Historical 4.17.20 is confirmed affected; 4.18.1 is outside the published advisory range.
 - Mismatched advisory is rejected.
-- Unavailable scanner is `could not check`.
+- Unavailable scanner is `not checked`.
 - Unavailable model falls back to a labeled template.
 - Markdown and hosted field projection omit synthetic secret/log extras.
 - Empty owner export is checked; malformed export is unavailable.
@@ -31,10 +31,9 @@ The homepage content remains web-design focused. Shared navigation adds Cybersec
 
 Admin record verification confirmed exactly one synthetic test lead, source `cybersecurity`, status `new`. The public form did not request repository access or secrets. No live customer inquiry was modified.
 
-## Published repository verification — 2026-12-06
 
-Fresh clone from public GitHub at commit `ca4827eed8e637351bca604203ef902b2f6e3063`: `npm ci --ignore-scripts` succeeded, `npm test` passed all 7 tests (0 failures), and the real Gitleaks demo completed. Demo exit 1 is expected: the historical dependency finding was confirmed, while the secrets check completed with no findings. Subsequent publication changes only clarify documentation.
+## Separate-account release refresh — 2026-12-06
 
-Anonymous HTTP checks returned 200 for the repository, sample report, fix, and workflow pages.
+The new-account publishing helper was tested with mocked GitHub identities: inherited tokens are ignored; a mismatched identity is refused before any write; verified configuration changes only the checkout's local no-reply author; existing remotes remain unchanged. Signup and real new-account authentication are still pending; preferred handle availability is not assumed.
 
-[GitHub run 47585884345](https://github.com/treesbeats/prosite-security-review-demo/actions/runs/47585884345) did not execute any test steps. GitHub reported: “The job was not started because your account is locked due to a billing issue.” The account owner must resolve the billing lock, then rerun the latest workflow from Actions. No code change can remove that account restriction.
+Current report statuses are schemaVersion 2: completed with findings, completed with no findings, not checked. Tests also verify installed-version mismatch rejection and separate private directories for repeat client reviews. The tool never creates pull requests, so repeat reviews cannot duplicate PRs.

@@ -13,17 +13,17 @@
       "range": "< 4.17.21",
       "patched": "4.17.21",
       "severity": "high",
-      "status": "finding confirmed",
+      "status": "completed with findings",
       "installed": "not installed; lockfile only"
     }
   ],
   "checks": {
     "dependencies": {
-      "status": "finding confirmed",
+      "status": "completed with findings",
       "note": "Historical fixture checked against archived published advisory. Current executable dependency is fixed."
     },
     "secrets": {
-      "status": "checked with no findings",
+      "status": "completed with no findings",
       "count": 0,
       "scope": "Git history and working directory; detections may overlap",
       "next": "No secrets detected within scanner coverage."

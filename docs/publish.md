@@ -1,13 +1,7 @@
-# Release links and publication
+# New-account publication
 
-- [Public repository](https://github.com/treesbeats/prosite-security-review-demo)
-- [Sample report](https://github.com/treesbeats/prosite-security-review-demo/blob/main/docs/sample-report.md)
-- [Verified fix](https://github.com/treesbeats/prosite-security-review-demo/blob/main/docs/fix.md)
-- [GitHub test runs](https://github.com/treesbeats/prosite-security-review-demo/actions/workflows/test.yml)
-- [Live cybersecurity page](https://prositecreations.com/cybersecurity)
+Status: awaiting user-completed signup and authenticated verification of the new GitHub owner. The preferred username is prosite-security; availability is not assumed. No existing account is a substitute.
 
-For future releases, run `npm ci --ignore-scripts`, `npm test`, and the demo with Gitleaks installed. The demo exits 1 for its intentional historical finding. Review the diff, push the approved release, and wait for GitHub Actions to pass. Open the README links signed out before sharing. Keep client results and credentials outside this public repository.
+After the actual username is verified, publish prosite-security-review-demo under that owner using scripts/github-project.sh. The script checks the authenticated username before creating or pushing and rejects the previous account. Until that happens there is no verified new-account repository URL.
 
-The downloadable Git bundle preserves the release history and sample commit reference. Clone it with `git clone prosite-security-review-demo.bundle prosite-security-review-demo`, then run `npm ci --ignore-scripts`.
-
-Current hosted CI limitation: GitHub reports an account billing lock and does not start the test job. Local fresh-GitHub-clone validation passes; see [validation evidence](validation.md). Resolve the account billing issue and rerun the latest Actions workflow before claiming a hosted green build.
+The README links to local sample-report.md, fix.md and validation.md, so they remain usable in the downloadable release. The live prospect page is https://prositecreations.com/cybersecurity and its sample is readable without GitHub.
